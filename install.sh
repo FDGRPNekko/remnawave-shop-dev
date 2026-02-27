@@ -244,8 +244,8 @@ EOF
     log_success "✔ Конфигурация Nginx обновлена."
 }
 
-REPO_URL="https://github.com/FDGRPNekko/remnawave_shopbot.git"
-PROJECT_DIR="remnawave_shopbot"
+REPO_URL="https://github.com/FDGRPNekko/remnawave-shop-dev.git"
+PROJECT_DIR="remnawave-shop-dev"
 NGINX_CONF="/etc/nginx/sites-available/${PROJECT_DIR}.conf"
 NGINX_LINK="/etc/nginx/sites-enabled/${PROJECT_DIR}.conf"
 
