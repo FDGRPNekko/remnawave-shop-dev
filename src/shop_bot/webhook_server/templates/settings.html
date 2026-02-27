@@ -695,6 +695,19 @@
 							<label class="form-label" for="trial_duration_days">Длительность пробного периода (в днях)</label>
 							<input class="form-control" type="number" id="trial_duration_days" name="trial_duration_days" value="{{ settings.trial_duration_days or '3' }}" />
 						</div>
+						<div class="mb-3">
+							<label class="form-label" for="trial_traffic_limit_gb">Лимит трафика для триала (в ГБ)</label>
+							<input
+								class="form-control"
+								type="number"
+								id="trial_traffic_limit_gb"
+								name="trial_traffic_limit_gb"
+								value="{{ settings.trial_traffic_limit_gb or '3' }}"
+								min="0"
+								max="9999"
+							/>
+							<div class="form-text">0 — безлимит, иначе будет выдан указанный объём трафика на пробный период.</div>
+						</div>
 					</div>
 				</div>
 			</section>

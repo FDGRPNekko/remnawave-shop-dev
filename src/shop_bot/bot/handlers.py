@@ -1650,11 +1650,23 @@ def get_user_router() -> Router:
                     candidate_local = f"{base_local}-{int(datetime.now().timestamp())}"
                     candidate_email = f"{candidate_local}@bot.local"
                     break
+            trial_limit_bytes: int | None = None
+            try:
+                limit_gb_raw = get_setting("trial_traffic_limit_gb")
+                if limit_gb_raw not in (None, ""):
+                    limit_gb = int(limit_gb_raw)
+                    if limit_gb > 0:
+                        if limit_gb > 9999:
+                            limit_gb = 9999
+                        trial_limit_bytes = limit_gb * 1024 * 1024 * 1024
+            except Exception:
+                trial_limit_bytes = None
 
             result = await remnawave_api.create_or_update_key_on_host(
                 host_name=host_name,
                 email=candidate_email,
-                days_to_add=int(get_setting("trial_duration_days"))
+                days_to_add=int(get_setting("trial_duration_days")),
+                traffic_limit_bytes=trial_limit_bytes,
             )
             if not result:
                 await message.edit_text("❌ Не удалось создать пробный ключ. Ошибка на сервере.")
